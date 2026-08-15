@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KOKARA - Admin</title>
+
+    <link rel="stylesheet" href="css/admin.css">
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    >
+</head>
+
+<body data-page="admin">
+
+<header class="admin-topbar">
+
+    <div class="admin-brand">
+
+        <div class="admin-logo">
+            <img
+                src="assets/logo.png"
+                alt="Logo KOKARA"
+            >
+        </div>
+
+        <div>
+            <strong>KOKARA</strong>
+            <small>Panel Admin</small>
+        </div>
+
+    </div>
+
+
+    <button
+        class="admin-mobile-menu"
+        id="adminMobileMenu"
+        type="button"
+    >
+        <i class="bi bi-list"></i>
+    </button>
+
+
+    <div class="admin-user">
+
+        <div class="admin-user-info">
+
+            <strong>
+                Admin
+            </strong>
+
+            <span id="adminWelcome">
+                Memuat...
+            </span>
+
+        </div>
+
+        <button
+            id="logoutButton"
+            class="logout-button"
+            type="button"
+        >
+            <i class="bi bi-box-arrow-right"></i>
+            Logout
+        </button>
+
+    </div>
+
+</header>
+
+
+<div class="admin-layout">
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+
+    <aside
+        class="admin-sidebar"
+        id="adminSidebar"
+    >
+
+        <div class="sidebar-title">
+            MENU UTAMA
+        </div>
+
+
+        <a
+            href="#dashboard"
+            class="admin-nav-link active"
+            data-admin-section="dashboard"
+        >
+            <i class="bi bi-speedometer2"></i>
+            Dashboard
+        </a>
+
+
+        <a
+            href="#periode"
+            class="admin-nav-link"
+            data-admin-section="periode"
+        >
+            <i class="bi bi-calendar3"></i>
+            Periode
+        </a>
+
+
+        <a
+            href="#ternak"
+            class="admin-nav-link"
+            data-admin-section="ternak"
+        >
+            <i class="bi bi-egg"></i>
+            Jenis Ternak
+        </a>
+
+
+        <a
+            href="#transaksi"
+            class="admin-nav-link"
+            data-admin-section="transaksi"
+        >
+            <i class="bi bi-receipt"></i>
+            Transaksi
+        </a>
+
+
+        <a
+            href="#karyawan"
+            class="admin-nav-link"
+            data-admin-section="karyawan"
+        >
+            <i class="bi bi-people"></i>
+            Karyawan
+        </a>
+
+
+        <a
+            href="#analisaAdmin"
+            class="admin-nav-link"
+            data-admin-section="analisaAdmin"
+        >
+            <i class="bi bi-graph-up"></i>
+            Analisa
+        </a>
+
+    </aside>
+
+
+    <!-- =========================
+         CONTENT
+    ========================== -->
+
+    <main class="admin-main">
+
+
+        <!-- DASHBOARD -->
+
+        <section
+            id="dashboard"
+            class="admin-section active"
+        >
+
+            <div class="admin-heading">
+
+                <span>DASHBOARD</span>
+
+                <h1>
+                    Ringkasan Peternakan
+                </h1>
+
+                <p>
+                    Pantau kondisi peternakan dan keuangan
+                    dari satu halaman.
+                </p>
+
+            </div>
+
+
+            <div class="admin-stat-grid">
+
+                <div class="admin-stat-card">
+
+                    <div>
+                        <span>Periode Aktif</span>
+
+                        <strong id="dashActivePeriod">
+                            0
+                        </strong>
+                    </div>
+
+                    <i class="bi bi-calendar2-check"></i>
+
+                </div>
+
+
+                <div class="admin-stat-card">
+
+                    <div>
+                        <span>Ayam Tersedia</span>
+
+                        <strong id="dashChicken">
+                            0
+                        </strong>
+                    </div>
+
+                    <i class="bi bi-egg"></i>
+
+                </div>
+
+
+                <div class="admin-stat-card">
+
+                    <div>
+                        <span>Karyawan Aktif</span>
+
+                        <strong id="dashEmployee">
+                            0
+                        </strong>
+                    </div>
+
+                    <i class="bi bi-people"></i>
+
+                </div>
+
+
+                <div class="admin-stat-card">
+
+                    <div>
+                        <span>Total Laba/Rugi</span>
+
+                        <strong id="dashProfit">
+                            Rp 0
+                        </strong>
+                    </div>
+
+                    <i class="bi bi-cash-stack"></i>
+
+                </div>
+
+            </div>
+
+
+            <div class="admin-info-card">
+
+                <div class="card-heading">
+
+                    <div>
+                        <span>STATUS</span>
+
+                        <h2>
+                            Periode Berjalan
+                        </h2>
+                    </div>
+
+                    <i class="bi bi-activity"></i>
+
+                </div>
+
+
+                <div
+                    id="activePeriodLabel"
+                    class="active-period-label"
+                >
+                    Memuat...
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PERIODE -->
+
+        <section
+            id="periode"
+            class="admin-section"
+        >
+
+            <div class="admin-heading">
+
+                <span>PERIODE</span>
+
+                <h1>
+                    Manajemen Periode
+                </h1>
+
+                <p>
+                    Buat dan kelola periode ternak.
+                </p>
+
+            </div>
+
+
+            <div class="form-card">
+
+                <div class="card-heading">
+
+                    <div>
+                        <span>PERIODE BARU</span>
+
+                        <h2>
+                            Buat Periode
+                        </h2>
+                    </div>
+
+                    <i class="bi bi-calendar-plus"></i>
+
+                </div>
+
+
+                <form id="periodForm">
+
+                    <div class="form-grid">
+
+                        <label>
+                            <span>Nama Periode</span>
+
+                            <input
+                                id="periodName"
+                                type="text"
+                                placeholder="Contoh: Periode Agustus 2026"
+                                required
+                            >
+                        </label>
+
+
+                        <label>
+                            <span>Tanggal Mulai</span>
+
+                            <input
+                                id="periodStart"
+                                type="date"
+                                required
+                            >
+                        </label>
+
+
+                        <label>
+                            <span>Tanggal Selesai</span>
+
+                            <input
+                                id="periodEnd"
+                                type="date"
+                                required
+                            >
+                        </label>
+
+                    </div>
+
+
+                    <button
+                        class="admin-btn primary"
+                        type="submit"
+                    >
+                        <i class="bi bi-plus-circle"></i>
+                        Buat Periode
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <div class="table-card-admin">
+
+                <div class="table-heading-admin">
+
+                    <h2>
+                        Daftar Periode
+                    </h2>
+
+                </div>
+
+
+                <div class="table-scroll">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Nama</th>
+                                <th>Mulai</th>
+                                <th>Selesai</th>
+                                <th>Status</th>
+                                <th>Stok Awal</th>
+                                <th>Stok Sisa</th>
+                                <th>Aksi</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="adminPeriodsBody"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- JENIS TERNAK -->
+
+        <section
+            id="ternak"
+            class="admin-section"
+        >
+
+            <div class="admin-heading">
+
+                <span>TERNAK</span>
+
+                <h1>
+                    Jenis Ternak
+                </h1>
+
+                <p>
+                    Kelola jenis ternak yang digunakan
+                    dalam periode.
+                </p>
+
+            </div>
+
+
+            <div class="form-card">
+
+                <div class="card-heading">
+
+                    <div>
+                        <span>JENIS BARU</span>
+
+                        <h2>
+                            Tambah Jenis Ternak
+                        </h2>
+                    </div>
+
+                    <i class="bi bi-plus-square"></i>
+
+                </div>
+
+
+                <form id="animalTypeForm">
+
+                    <div class="form-grid">
+
+                        <label>
+                            <span>Nama</span>
+
+                            <input
+                                id="animalTypeName"
+                                type="text"
+                                required
+                                placeholder="Contoh: Ayam Broiler"
+                            >
+                        </label>
+
+
+                        <label>
+                            <span>Deskripsi</span>
+
+                            <input
+                                id="animalTypeDescription"
+                                type="text"
+                                placeholder="Keterangan"
+                            >
+                        </label>
+
+                    </div>
+
+
+                    <button
+                        class="admin-btn primary"
+                        type="submit"
+                    >
+                        <i class="bi bi-save"></i>
+                        Simpan Jenis
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <div class="table-card-admin">
+
+                <div class="table-heading-admin">
+                    <h2>
+                        Daftar Jenis Ternak
+                    </h2>
+                </div>
+
+
+                <div class="table-scroll">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Nama</th>
+                                <th>Deskripsi</th>
+                                <th>Status</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="animalTypesBody"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TRANSAKSI -->
+
+        <section
+            id="transaksi"
+            class="admin-section"
+        >
+
+            <div class="admin-heading">
+
+                <span>TRANSAKSI</span>
+
+                <h1>
+                    Transaksi Peternakan
+                </h1>
+
+                <p>
+                    Catat seluruh transaksi yang berhubungan
+                    dengan periode aktif.
+                </p>
+
+            </div>
+
+
+            <!-- ADD ANIMAL -->
+
+            <div class="form-card">
+
+                <div class="card-heading">
+
+                    <div>
+                        <span>TERNAK</span>
+
+                        <h2>
+                            Tambah Ternak ke Periode
+                        </h2>
+                    </div>
+
+                    <i class="bi bi-egg"></i>
+
+                </div>
+
+
+                <button
+                    class="admin-btn outline"
+                    type="button"
+                    id="openAnimalModalButton"
+                >
+                    <i class="bi bi-plus-circle"></i>
+                    Tambah Ternak
+                </button>
+
+            </div>
+
+
+            <!-- SALE -->
+
+            <div class="form-card">
+
+                <div class="card-heading">
+
+                    <div>
+                        <span>PENJUALAN AYAM</span>
+
+                        <h2>
+                            Catat Penjualan
+                        </h2>
+                    </div>
+
+                    <i class="bi bi-cart-check"></i>
+
+                </div>
+
+
+                <form id="saleForm">
+
+                    <div class="form-grid">
+
+                        <label>
+                            <span>Nama Pembeli</span>
+
+                            <input
+                                id="buyerName"
+                                type="text"
+                                required
+                            >
+                        </label>
+
+
+                        <label>
+                            <span>No. HP</span>
+
+                            <input
+                                id="buyerPhone"
+                                type="text"
+                            >
+                        </label>
+
+
+                        <label>
+                            <span>Jumlah Ayam</span>
+
+                            <input
+                                id="saleQuantity"
+                                type="number"
+                                min="1"
+                                required
+                            >
+                        </label>
+
+
+                        <label>
+                            <span>Harga / Ekor</span>
+
+                            <input
+                                id="salePrice"
+                                type="number"
+                                min="0"
+                                required
+                            >
+                        </label>
+
+                    </div>
+
+
+                    <button
+                        class="admin-btn primary"
+                        type="submit"
+                    >
+                        <i class="bi bi-save"></i>
+                        Simpan Penjualan
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- ADJUSTMENT -->
+
+            <div class="form-card">
+
+                <div class="card-heading">
+
+                    <div>
+                        <span>PENGURANGAN</span>
+
+                        <h2>
+                            Pengurangan Ternak
+                        </h2>
+                    </div>
+
+                    <i class="bi bi-dash-circle"></i>
+
+                </div>
+
+
+                <form id="animalAdjustmentForm">
+
+                    <div class="form-grid">
+
+                        <label>
+                            <span>Jenis</span>
+
+                            <input
+                                id="animalAdjustmentType"
+                                type="text"
+                                placeholder="Mati / Konsumsi / Lainnya"
+                                required
+                            >
+                        </label>
+
+
+                        <label>
+                            <span>Jumlah</span>
+
+                            <input
+                                id="animalAdjustmentQuantity"
+                                type="number"
+                                min="1"
+                                required
+                            >
+                        </label>
+
+
+                        <label class="full-field">
+                            <span>Catatan</span>
+
+                            <textarea
+                                id="animalAdjustmentNote"
+                                rows="3"
+                            ></textarea>
+                        </label>
+
+                    </div>
+
+
+                    <button
+                        class="admin-btn primary"
+                        type="submit"
+                    >
+                        <i class="bi bi-save"></i>
+                        Simpan Pengurangan
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- OPERATIONAL -->
+
+            <div class="form-card">
+
+                <div class="card-heading">
+
+                    <div>
+                        <span>OPERASIONAL</span>
+
+                        <h2>
+                            Biaya Operasional
+                        </h2>
+                    </div>
+
+                    <i class="bi bi-wallet2"></i>
+
+                </div>
+
+
+                <form id="operationalForm">
+
+                    <div class="form-grid">
+
+                        <label>
+                            <span>Kategori</span>
+
+                            <input
+                                id="operationalCategory"
+                                type="text"
+                                required
+                            >
+                        </label>
+
+
+                        <label>
+                            <span>Jumlah</span>
+
+                            <input
+                                id="operationalAmount"
+                                type="number"
+                                min="0"
+                                required
+                            >
+                        </label>
+
+
+                        <label class="full-field">
+                            <span>Catatan</span>
+
+                            <textarea
+                                id="operationalNote"
+                                rows="3"
+                            ></textarea>
+                        </label>
+
+                    </div>
+
+
+                    <button
+                        class="admin-btn primary"
+                        type="submit"
+                    >
+                        <i class="bi bi-save"></i>
+                        Simpan Operasional
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- OTHER SALE -->
+
+            <div class="form-card">
+
+                <div class="card-heading">
+
+                    <div>
+                        <span>PENJUALAN LAINNYA</span>
+
+                        <h2>
+                            Penjualan Lain
+                        </h2>
+                    </div>
+
+                    <i class="bi bi-cash-coin"></i>
+
+                </div>
+
+
+                <form id="otherSaleForm">
+
+                    <div class="form-grid">
+
+                        <label>
+                            <span>Nama</span>
+
+                            <input
+                                id="otherSaleName"
+                                type="text"
+                                required
+                            >
+                        </label>
+
+
+                        <label>
+                            <span>Jumlah</span>
+
+                            <input
+                                id="otherSaleQuantity"
+                                type="number"
+                                min="1"
+                                value="1"
+                                required
+                            >
+                        </label>
+
+
+                        <label>
+                            <span>Total</span>
+
+                            <input
+                                id="otherSaleAmount"
+                                type="number"
+                                min="0"
+                                required
+                            >
+                        </label>
+
+
+                        <label>
+                            <span>Catatan</span>
+
+                            <input
+                                id="otherSaleNote"
+                                type="text"
+                            >
+                        </label>
+
+                    </div>
+
+
+                    <button
+                        class="admin-btn primary"
+                        type="submit"
+                    >
+                        <i class="bi bi-save"></i>
+                        Simpan Penjualan
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- SALES TABLE -->
+
+            <div class="table-card-admin">
+
+                <div class="table-heading-admin">
+                    <h2>
+                        Penjualan Ayam
+                    </h2>
+                </div>
+
+                <div class="table-scroll">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Pembeli</th>
+                                <th>Jumlah</th>
+                                <th>Harga/Ekor</th>
+                                <th>Total</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="salesBody"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <!-- ADJUSTMENT TABLE -->
+
+            <div class="table-card-admin">
+
+                <div class="table-heading-admin">
+                    <h2>
+                        Pengurangan Ternak
+                    </h2>
+                </div>
+
+                <div class="table-scroll">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Jenis</th>
+                                <th>Jumlah</th>
+                                <th>Catatan</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="animalAdjustmentsBody"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <!-- OPERATIONAL TABLE -->
+
+            <div class="table-card-admin">
+
+                <div class="table-heading-admin">
+                    <h2>
+                        Operasional
+                    </h2>
+                </div>
+
+                <div class="table-scroll">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Kategori</th>
+                                <th>Jumlah</th>
+                                <th>Catatan</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="operationalBody"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <!-- OTHER SALE TABLE -->
+
+            <div class="table-card-admin">
+
+                <div class="table-heading-admin">
+                    <h2>
+                        Penjualan Lainnya
+                    </h2>
+                </div>
+
+                <div class="table-scroll">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Nama</th>
+                                <th>Jumlah</th>
+                                <th>Total</th>
+                                <th>Catatan</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="otherSalesBody"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- KARYAWAN -->
+
+        <section
+            id="karyawan"
+            class="admin-section"
+        >
+
+            <div class="admin-heading">
+
+                <span>KARYAWAN</span>
+
+                <h1>
+                    Karyawan & Gaji
+                </h1>
+
+                <p>
+                    Kelola data karyawan dan pencatatan gaji.
+                </p>
+
+            </div>
+
+
+            <div class="form-card">
+
+                <div class="card-heading">
+
+                    <div>
+                        <span>KARYAWAN BARU</span>
+
+                        <h2>
+                            Tambah Karyawan
+                        </h2>
+                    </div>
+
+                    <i class="bi bi-person-plus"></i>
+
+                </div>
+
+
+                <form id="employeeForm">
+
+                    <div class="form-grid">
+
+                        <label>
+                            <span>Nama</span>
+
+                            <input
+                                id="employeeName"
+                                type="text"
+                                required
+                            >
+                        </label>
+
+
+                        <label>
+                            <span>Jabatan</span>
+
+                            <input
+                                id="employeePosition"
+                                type="text"
+                                required
+                            >
+                        </label>
+
+
+                        <label>
+                            <span>No. HP</span>
+
+                            <input
+                                id="employeePhone"
+                                type="text"
+                            >
+                        </label>
+
+                    </div>
+
+
+                    <button
+                        class="admin-btn primary"
+                        type="submit"
+                    >
+                        <i class="bi bi-person-plus"></i>
+                        Tambah Karyawan
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <div class="table-card-admin">
+
+                <div class="table-heading-admin">
+                    <h2>
+                        Daftar Karyawan
+                    </h2>
+                </div>
+
+
+                <div class="table-scroll">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Nama</th>
+                                <th>Jabatan</th>
+                                <th>No. HP</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="employeesBody"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <!-- SALARY -->
+
+            <div class="form-card">
+
+                <div class="card-heading">
+
+                    <div>
+                        <span>GAJI</span>
+
+                        <h2>
+                            Catat Gaji
+                        </h2>
+                    </div>
+
+                    <i class="bi bi-cash-stack"></i>
+
+                </div>
+
+
+                <form id="salaryForm">
+
+                    <div class="form-grid">
+
+                        <label>
+                            <span>Karyawan</span>
+
+                            <select id="salaryEmployee" required>
+                                <option value="">
+                                    Pilih karyawan
+                                </option>
+                            </select>
+                        </label>
+
+
+                        <label>
+                            <span>Jumlah Gaji</span>
+
+                            <input
+                                id="salaryAmount"
+                                type="number"
+                                min="0"
+                                required
+                            >
+                        </label>
+
+                    </div>
+
+
+                    <button
+                        class="admin-btn primary"
+                        type="submit"
+                    >
+                        <i class="bi bi-save"></i>
+                        Simpan Gaji
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <div class="table-card-admin">
+
+                <div class="table-heading-admin">
+                    <h2>
+                        Riwayat Gaji
+                    </h2>
+                </div>
+
+
+                <div class="table-scroll">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Karyawan</th>
+                                <th>Jumlah</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="salariesBody"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ANALISA -->
+
+        <section
+            id="analisaAdmin"
+            class="admin-section"
+        >
+
+            <div class="admin-heading">
+
+                <span>ANALISA</span>
+
+                <h1>
+                    Analisa Keuangan
+                </h1>
+
+                <p>
+                    Analisa hanya menggunakan periode yang
+                    sudah selesai.
+                </p>
+
+            </div>
+
+
+            <div
+                id="adminAnalysisCards"
+                class="admin-stat-grid"
+            ></div>
+
+
+            <div class="table-card-admin">
+
+                <div class="table-heading-admin">
+                    <h2>
+                        Ringkasan Keuangan Per Periode
+                    </h2>
+                </div>
+
+
+                <div class="table-scroll">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Periode</th>
+                                <th>Modal Ternak</th>
+                                <th>Penjualan</th>
+                                <th>Penjualan Lain</th>
+                                <th>Operasional</th>
+                                <th>Gaji</th>
+                                <th>Laba/Rugi</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="adminAnalysisBody"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- =========================
+     ADD ANIMAL MODAL
+========================== -->
+
+<div
+    class="admin-modal"
+    id="periodAnimalModal"
+>
+
+    <div class="admin-modal-box">
+
+        <button
+            class="admin-modal-close"
+            type="button"
+            data-close="periodAnimalModal"
+        >
+            <i class="bi bi-x-lg"></i>
+        </button>
+
+
+        <div class="modal-icon">
+            <i class="bi bi-egg"></i>
+        </div>
+
+
+        <h2>
+            Tambah Ternak
+        </h2>
+
+
+        <p
+            id="periodAnimalTitle"
+            class="modal-description"
+        >
+            Pilih periode.
+        </p>
+
+
+        <form id="periodAnimalForm">
+
+            <input
+                type="hidden"
+                id="periodAnimalPeriodId"
+            >
+
+
+            <label>
+                <span>Jenis Ternak</span>
+
+                <select
+                    id="periodAnimalType"
+                    required
+                ></select>
+            </label>
+
+
+            <label>
+                <span>Jumlah</span>
+
+                <input
+                    type="number"
+                    id="periodAnimalQuantity"
+                    min="1"
+                    required
+                >
+            </label>
+
+
+            <label>
+                <span>Harga / Ekor</span>
+
+                <input
+                    type="number"
+                    id="periodAnimalCost"
+                    min="0"
+                    required
+                >
+            </label>
+
+
+            <button
+                class="admin-btn primary full"
+                type="submit"
+            >
+                <i class="bi bi-plus-circle"></i>
+                Tambahkan
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<div
+    id="toast"
+    class="admin-toast"
+></div>
+
+
+<script src="js/admin.js"></script>
+
+</body>
+</html>

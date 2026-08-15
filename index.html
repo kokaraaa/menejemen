@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KOKARA - Manajemen Ternak & Keuangan</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    >
+</head>
+
+<body data-page="guest">
+
+<header class="topbar">
+
+    <div class="brand">
+        <div class="logo-wrap">
+            <img src="assets/logo.png" alt="Logo KOKARA">
+        </div>
+
+        <div class="brand-text">
+            <strong>KOKARA</strong>
+            <small>Manajemen ternak & keuangan</small>
+        </div>
+    </div>
+
+    <button
+        class="mobile-menu"
+        id="mobileMenu"
+        type="button"
+        aria-label="Buka menu"
+    >
+        <i class="bi bi-list"></i>
+    </button>
+
+    <nav id="guestNav">
+
+        <a
+            href="#home"
+            class="nav-link active"
+            data-section="home"
+        >
+            <i class="bi bi-house"></i>
+            <span>Home</span>
+        </a>
+
+        <a
+            href="#periode"
+            class="nav-link"
+            data-section="periode"
+        >
+            <i class="bi bi-calendar3"></i>
+            <span>Periode</span>
+        </a>
+
+        <a
+            href="#analisa"
+            class="nav-link"
+            data-section="analisa"
+        >
+            <i class="bi bi-graph-up"></i>
+            <span>Analisa</span>
+        </a>
+
+        <button
+            class="nav-login"
+            id="openLogin"
+            type="button"
+        >
+            <i class="bi bi-box-arrow-in-right"></i>
+            <span>Login</span>
+        </button>
+
+    </nav>
+
+</header>
+
+
+<main>
+
+    <!-- =========================
+         HOME
+    ========================== -->
+
+    <section
+        id="home"
+        class="page-section active"
+    >
+
+        <div class="hero">
+
+            <div class="hero-content">
+
+                <span class="eyebrow">
+                    Sistem Pembukuan Peternakan
+                </span>
+
+                <h1>
+                    Kelola peternakan ayam dengan
+                    pembukuan yang lebih teratur.
+                </h1>
+
+                <p>
+                    Sistem ini membantu mencatat periode ternak,
+                    jumlah ayam, penjualan, kematian,
+                    konsumsi pribadi, operasional, karyawan,
+                    gaji, serta penjualan lainnya dalam satu sistem.
+                </p>
+
+                <div class="hero-actions">
+
+                    <button
+                        class="btn btn-primary"
+                        type="button"
+                        data-go="periode"
+                    >
+                        <i class="bi bi-calendar3"></i>
+                        Lihat Periode
+                    </button>
+
+                    <button
+                        class="btn btn-outline"
+                        type="button"
+                        data-go="analisa"
+                    >
+                        <i class="bi bi-bar-chart"></i>
+                        Lihat Analisa
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="hero-card">
+
+                <div class="hero-card-icon">
+                    <i class="bi bi-feather"></i>
+                </div>
+
+                <h3>
+                    Pembukuan Terintegrasi
+                </h3>
+
+                <p>
+                    Setiap transaksi terhubung dengan periode ternak
+                    sehingga perhitungan laba dan rugi dapat dilakukan
+                    setelah periode selesai.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="section-heading">
+
+            <span>Ringkasan</span>
+
+            <h2>
+                Statistik Periode Selesai
+            </h2>
+
+        </div>
+
+
+        <div class="stat-grid">
+
+            <div class="stat-card">
+
+                <span>Periode Selesai</span>
+
+                <strong id="guestClosedCount">
+                    0
+                </strong>
+
+                <i class="bi bi-calendar-check"></i>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <span>Total Ayam</span>
+
+                <strong id="guestTotalChicken">
+                    0
+                </strong>
+
+                <i class="bi bi-egg"></i>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <span>Total Ayam Mati</span>
+
+                <strong id="guestTotalDead">
+                    0
+                </strong>
+
+                <i class="bi bi-activity"></i>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <span>Total Laba/Rugi</span>
+
+                <strong id="guestTotalProfit">
+                    Rp 0
+                </strong>
+
+                <i class="bi bi-cash-stack"></i>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         PERIODE
+    ========================== -->
+
+    <section
+        id="periode"
+        class="page-section"
+    >
+
+        <div class="section-heading">
+
+            <span>Periode</span>
+
+            <h2>
+                Daftar Periode Peternakan
+            </h2>
+
+            <p>
+                Informasi publik menampilkan ringkasan data transaksi.
+            </p>
+
+        </div>
+
+
+        <div
+            id="guestPeriods"
+            class="period-grid"
+        >
+
+            <div class="empty-state">
+
+                <i class="bi bi-calendar-x"></i>
+
+                <p>
+                    Belum ada data periode.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         ANALISA
+    ========================== -->
+
+    <section
+        id="analisa"
+        class="page-section"
+    >
+
+        <div class="section-heading">
+
+            <span>Analisa</span>
+
+            <h2>
+                Statistik Antar Periode
+            </h2>
+
+            <p>
+                Grafik berikut hanya mengambil periode
+                yang sudah selesai.
+            </p>
+
+        </div>
+
+
+        <div class="chart-toolbar">
+
+            <button
+                class="btn btn-outline"
+                id="chartZoomIn"
+                type="button"
+                title="Perbesar"
+            >
+                <i class="bi bi-zoom-in"></i>
+            </button>
+
+            <button
+                class="btn btn-outline"
+                id="chartZoomOut"
+                type="button"
+                title="Perkecil"
+            >
+                <i class="bi bi-zoom-out"></i>
+            </button>
+
+            <button
+                class="btn btn-outline"
+                id="chartReset"
+                type="button"
+                title="Reset"
+            >
+                <i class="bi bi-arrow-counterclockwise"></i>
+            </button>
+
+        </div>
+
+
+        <div class="chart-container">
+
+            <div
+                id="profitChart"
+                class="chart"
+            ></div>
+
+        </div>
+
+
+        <div class="legend">
+
+            <span>
+                <i class="legend-blue"></i>
+                Ayam Awal
+            </span>
+
+            <span>
+                <i class="legend-red"></i>
+                Ayam Mati
+            </span>
+
+            <span>
+                <i class="legend-green"></i>
+                Laba/Rugi
+            </span>
+
+        </div>
+
+
+        <div class="table-card">
+
+            <div class="table-header">
+
+                <h3>
+                    Ringkasan Periode
+                </h3>
+
+            </div>
+
+
+            <div class="table-scroll">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Periode</th>
+                            <th>Tanggal</th>
+                            <th>Ayam Awal</th>
+                            <th>Ayam Mati</th>
+                            <th>Laba/Rugi</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="analysisTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- =========================
+     LOGIN MODAL
+========================== -->
+
+<div
+    class="modal"
+    id="loginModal"
+>
+
+    <div class="modal-box login-box">
+
+        <button
+            class="modal-close"
+            type="button"
+            data-close="loginModal"
+            aria-label="Tutup"
+        >
+            <i class="bi bi-x-lg"></i>
+        </button>
+
+
+        <div class="login-logo">
+
+            <img
+                src="assets/logo.png"
+                alt="Logo KOKARA"
+            >
+
+        </div>
+
+
+        <h2>
+            Login Admin
+        </h2>
+
+        <p>
+            Masuk untuk mengelola pembukuan peternakan.
+        </p>
+
+
+        <form id="loginForm">
+
+            <label>
+
+                <span>Username</span>
+
+                <input
+                    type="text"
+                    id="loginUsername"
+                    autocomplete="username"
+                    placeholder="Masukkan username"
+                    required
+                >
+
+            </label>
+
+
+            <label>
+
+                <span>Code</span>
+
+                <div class="password-input-wrap">
+
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        autocomplete="current-password"
+                        placeholder="Masukkan password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        id="toggleLoginPassword"
+                        aria-label="Lihat password"
+                        title="Lihat password"
+                    >
+                        <i class="bi bi-eye"></i>
+                    </button>
+
+                </div>
+
+            </label>
+
+
+            <button
+                class="btn btn-primary full"
+                type="submit"
+            >
+                <i class="bi bi-box-arrow-in-right"></i>
+                Masuk
+            </button>
+
+
+            <div
+                id="loginMessage"
+                class="form-message"
+            ></div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<div
+    id="toast"
+    class="toast"
+></div>
+
+
+<script src="js/script.js"></script>
+
+</body>
+</html>
